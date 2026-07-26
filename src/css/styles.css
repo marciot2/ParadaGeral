@@ -1,62 +1,211 @@
-/* Estilo geral da página */
+/* =========================================================
+   ESTILO GERAL DA PÁGINA
+   ========================================================= */
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background-color: #0e1727 !important;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f2f5;
-    color: #333;
+
+    min-height: 100vh;
+
+    background-color: #0e1727 !important;
+
+    color: #f5f7fb;
+
     margin: 0;
-    padding: 20px;
+    padding: 0;
 }
 
-/* Contêiner principal */
+
+/* =========================================================
+   APLICAÇÃO
+   ========================================================= */
+
+.app {
+    display: flex;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #0e1727 !important;
+}
+
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================= */
+
+.content {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 100vh;
+
+    background-color: #0e1727 !important;
+
+    color: #f5f7fb;
+}
+
+
+/* =========================================================
+   CONTÊINER
+   ========================================================= */
+
 .container {
     max-width: 1200px;
+
     margin: auto;
-    background-color: #fff;
+
+    background-color: #152238;
+
+    color: #f5f7fb;
+
     padding: 20px;
+
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    border: 1px solid #263a55;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0, 0, 0, 0.20);
 }
 
-/* Estilo dos títulos */
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
 h3 {
-    color: #007BFF;
+    color: #1683ff;
+
     font-size: 1.8em;
+
     margin-bottom: 10px;
-    border-bottom: 2px solid #007BFF;
+
+    border-bottom:
+        2px solid #1683ff;
+
     padding-bottom: 5px;
 }
 
 h4 {
-    color: #333;
+    color: #f5f7fb;
+
     font-size: 1.4em;
+
     margin-bottom: 20px;
 }
 
-/* Estilo das listas de arquivos */
+
+/* =========================================================
+   LISTAS DE ARQUIVOS
+   ========================================================= */
+
 li {
     list-style-type: none;
+
     margin: 10px 0;
 }
 
 li a {
     text-decoration: none;
-    color: #007BFF;
+
+    color: #56a8ff;
+
     font-size: 1.1em;
+
     transition: color 0.3s;
 }
 
 li a:hover {
-    color: #0056b3;
+    color: #8bc4ff;
+
     text-decoration: underline;
 }
 
-/* Espaçamento */
+
+/* =========================================================
+   ESPAÇAMENTO
+   ========================================================= */
+
 .section {
     margin-bottom: 40px;
 }
 
-/* Responsividade */
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.pro-sidebar,
+.pro-sidebar-inner,
+.pro-sidebar-layout {
+    background-color: #111c2e !important;
+}
+
+.pro-sidebar {
+    min-height: 100vh !important;
+
+    border-right:
+        1px solid #263a55 !important;
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    background-color: #111c2e !important;
+
+    color: #ffffff !important;
+
+    border-bottom:
+        1px solid #263a55;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0e1727;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34445d;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1683ff;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
 @media (max-width: 768px) {
+
     .container {
         padding: 15px;
     }

@@ -1,0 +1,959 @@
+/* =========================================================
+   RELATÓRIO PÓS REPARO - RR
+   MESMO PADRÃO VISUAL DE RI / RNC
+   src/css/RR.css
+   ========================================================= */
+
+:root {
+  --rr-bg: #0e1727;
+  --rr-card: #152238;
+  --rr-input: #101c2e;
+  --rr-border: #2f4663;
+
+  /* RR = VERDE */
+  --rr-cyan: #22c55e;
+  --rr-cyan-2: #4ade80;
+  --rr-blue: #16a34a;
+
+  --rr-text: #f6f8fb;
+  --rr-muted: #9cabc0;
+}
+
+.rr-page {
+  width: 100%;
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  padding: 20px 30px 30px;
+
+  background:
+    radial-gradient(
+      circle at 12% 0%,
+      rgba(34, 184, 240, 0.05),
+      transparent 23%
+    ),
+    linear-gradient(
+      180deg,
+      #0d1727 0%,
+      #0b1422 100%
+    );
+
+  color: var(--rr-text);
+}
+
+
+/* =========================================================
+   TOPO
+   ========================================================= */
+
+.rr-top {
+  margin-bottom: 20px;
+}
+
+.rr-codes {
+  display: grid;
+
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.rr-code-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 26px;
+}
+
+.rr-code-icon {
+  color: var(--rr-cyan-2);
+
+  font-size: 18px !important;
+}
+
+.rr-code-label {
+  color: #f5f7fb;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.rr-code-value {
+  color: var(--rr-cyan-2);
+
+  font-size: 15px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.rr-main-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 7px 0 12px;
+
+  border-bottom:
+    1px solid var(--rr-cyan);
+}
+
+.rr-main-title-icon {
+  color: var(--rr-cyan);
+
+  font-size: 33px !important;
+}
+
+.rr-main-title h1 {
+  margin: 0;
+
+  color: var(--rr-cyan-2);
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+.rr-main-title p {
+  margin:
+    4px 0 0;
+
+  color:
+    #8e9bb0;
+
+  font-size:
+    10px;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.5px;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.rr-card,
+.rr-upload-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(23, 37, 60, 0.98),
+      rgba(17, 29, 48, 0.98)
+    );
+
+  border:
+    1px solid var(--rr-border-soft);
+
+  border-radius:
+    11px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.rr-card {
+  padding:
+    14px 24px 14px;
+}
+
+.rr-card-title,
+.rr-upload-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #f7f9fc;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    0.25px;
+}
+
+.rr-card-title {
+  margin-bottom:
+    13px;
+}
+
+.rr-card-title svg {
+  color:
+    var(--rr-cyan);
+
+  font-size:
+    18px !important;
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.rr-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap:
+    12px 18px;
+
+  width: 100%;
+}
+
+.rr-form-grid > * {
+  min-width: 0;
+
+  margin: 0 !important;
+}
+
+
+/* 3 colunas */
+
+.rr-form-grid > :nth-child(1),
+.rr-form-grid > :nth-child(2),
+.rr-form-grid > :nth-child(3),
+.rr-form-grid > :nth-child(4),
+.rr-form-grid > :nth-child(5),
+.rr-form-grid > :nth-child(6),
+.rr-form-grid > :nth-child(7),
+.rr-form-grid > :nth-child(8),
+.rr-form-grid > :nth-child(9) {
+  grid-column: span 2;
+}
+
+.rr-span-full {
+  grid-column:
+    span 6 !important;
+}
+
+
+/* =========================================================
+   DATA
+   ========================================================= */
+
+.rr-control {
+  width: 100%;
+}
+
+.rr-label {
+  display: block;
+
+  margin:
+    0 0 6px 2px;
+
+  color:
+    #f5f7fb;
+
+  font-size:
+    12px;
+
+  font-weight:
+    700;
+}
+
+.rr-icon-input {
+  position: relative;
+}
+
+.rr-icon-input > svg {
+  position:
+    absolute;
+
+  left: 12px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  z-index: 2;
+
+  color:
+    var(--rr-cyan-2);
+
+  font-size:
+    19px !important;
+}
+
+.react-datepicker-wrapper,
+.react-datepicker__input-container {
+  width:
+    100% !important;
+
+  display:
+    block !important;
+}
+
+.custom-datepicker {
+  width:
+    100% !important;
+
+  height:
+    36px !important;
+
+  box-sizing:
+    border-box !important;
+
+  padding:
+    0 12px 0 40px !important;
+
+  background:
+    var(--rr-input) !important;
+
+  color:
+    #ffffff !important;
+
+  border:
+    1px solid var(--rr-border) !important;
+
+  border-radius:
+    5px !important;
+
+  outline:
+    none !important;
+
+  font:
+    inherit !important;
+
+  font-size:
+    12px !important;
+}
+
+.custom-datepicker:hover,
+.custom-datepicker:focus {
+  border-color:
+    var(--rr-cyan) !important;
+}
+
+
+/* =========================================================
+   MUI
+   ========================================================= */
+
+.rr-mui-field
+.MuiOutlinedInput-root {
+  height: 36px;
+
+  background-color:
+    var(--rr-input) !important;
+
+  color:
+    #fff !important;
+
+  border-radius:
+    5px !important;
+}
+
+.rr-mui-field
+.MuiOutlinedInput-notchedOutline {
+  border-color:
+    var(--rr-border) !important;
+}
+
+.rr-mui-field
+.MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline,
+
+.rr-mui-field
+.MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border-color:
+    var(--rr-cyan) !important;
+}
+
+.rr-mui-field
+.MuiInputLabel-root {
+  color:
+    #f3f6fa !important;
+
+  font-size:
+    12px !important;
+
+  font-weight: 600;
+}
+
+.rr-mui-field
+.MuiInputLabel-root.Mui-focused {
+  color:
+    #80ddff !important;
+}
+
+.rr-mui-field
+.MuiInputBase-input,
+
+.rr-mui-field
+.MuiSelect-select {
+  color:
+    #f8fafc !important;
+
+  font-size:
+    12px !important;
+
+  padding-top:
+    8px !important;
+
+  padding-bottom:
+    8px !important;
+}
+
+.rr-mui-field
+.MuiInputBase-input.Mui-disabled {
+  -webkit-text-fill-color:
+    #f2f5f9 !important;
+
+  color:
+    #f2f5f9 !important;
+
+  opacity:
+    1 !important;
+}
+
+.rr-mui-field
+.MuiOutlinedInput-root.Mui-disabled {
+  background-color:
+    #101c2e !important;
+}
+
+.rr-mui-field
+.MuiInputLabel-root.Mui-disabled {
+  color:
+    #dce3ed !important;
+}
+
+.rr-mui-field
+.MuiSelect-icon {
+  color:
+    #c7d0df !important;
+}
+
+.rr-mui-field
+.MuiFormHelperText-root {
+  margin:
+    2px 0 0 10px !important;
+
+  font-size:
+    10px !important;
+}
+
+.rr-start-icon {
+  color:
+    var(--rr-cyan-2);
+
+  font-size:
+    18px !important;
+
+  margin-right:
+    9px;
+}
+
+
+/* =========================================================
+   JODIT
+   ========================================================= */
+
+.rr-editor-section {
+  margin-top:
+    13px;
+}
+
+.rr-editor-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  margin-bottom:
+    4px;
+
+  color:
+    #f7f9fc;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+}
+
+.rr-editor-title span {
+  width: 2px;
+
+  height: 10px;
+
+  background:
+    var(--rr-cyan);
+}
+
+.rr-jodit-dark
+.jodit-container {
+  overflow:
+    hidden;
+
+  border:
+    1px solid var(--rr-border) !important;
+
+  border-radius:
+    5px !important;
+
+  background:
+    #101c2e !important;
+}
+
+.rr-jodit-dark
+.jodit-toolbar__box,
+
+.rr-jodit-dark
+.jodit-toolbar-editor-collection {
+  background:
+    #101c2e !important;
+
+  border-color:
+    #273b55 !important;
+}
+
+.rr-jodit-dark
+.jodit-toolbar-button__button {
+  color:
+    #f4f7fa !important;
+}
+
+.rr-jodit-dark
+.jodit-toolbar-button__button:hover {
+  background:
+    rgba(34, 184, 240, 0.14) !important;
+}
+
+.rr-jodit-dark
+.jodit-workplace,
+
+.rr-jodit-dark
+.jodit-wysiwyg {
+  background:
+    #101c2e !important;
+
+  color:
+    #eef3f8 !important;
+}
+
+.rr-jodit-dark
+.jodit-wysiwyg {
+  min-height:
+    92px !important;
+
+  padding:
+    9px 12px !important;
+
+  font-size:
+    12px !important;
+}
+
+.rr-jodit-dark
+.jodit-status-bar {
+  background:
+    #101c2e !important;
+
+  color:
+    #cbd5e1 !important;
+
+  border-top:
+    1px solid #273b55 !important;
+
+  min-height:
+    17px !important;
+}
+
+
+/* =========================================================
+   AÇÕES
+   ========================================================= */
+
+.rr-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top:
+    12px;
+}
+
+.rr-actions
+.MuiButton-root {
+  min-width:
+    145px;
+
+  height:
+    35px;
+
+  border-radius:
+    5px;
+
+  text-transform:
+    uppercase;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+}
+
+.rr-btn-save {
+  background:
+    linear-gradient(
+      90deg,
+      #109bc7,
+      #22b8f0
+    ) !important;
+}
+
+.rr-actions
+.MuiButton-outlined {
+  border-color:
+    #304969;
+
+  color:
+    #e4ebf5;
+}
+
+.rr-actions
+.MuiButton-root.Mui-disabled {
+  background:
+    rgba(104, 119, 144, 0.18) !important;
+
+  border-color:
+    rgba(104, 119, 144, 0.32) !important;
+
+  color:
+    #778399 !important;
+}
+
+
+/* =========================================================
+   UPLOAD
+   ========================================================= */
+
+.rr-upload-card {
+  margin-top:
+    11px;
+
+  padding:
+    10px 24px 13px;
+}
+
+.rr-upload-title {
+  margin-bottom:
+    7px;
+}
+
+.rr-upload-grid {
+  display: grid;
+
+  grid-template-columns:
+    1.35fr 0.9fr 0.9fr;
+
+  gap: 18px;
+
+  align-items:
+    center;
+}
+
+.rr-dropzone {
+  min-height:
+    68px;
+
+  box-sizing:
+    border-box;
+
+  display: flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap: 18px;
+
+  padding:
+    11px 18px;
+
+  border:
+    1px dashed var(--rr-cyan);
+
+  border-radius:
+    5px;
+
+  background:
+    rgba(34, 184, 240, 0.035);
+
+  cursor:
+    pointer;
+}
+
+.rr-dropzone > svg {
+  color:
+    var(--rr-cyan);
+
+  font-size:
+    34px !important;
+}
+
+.rr-dropzone div {
+  display:
+    grid;
+
+  gap:
+    5px;
+}
+
+.rr-dropzone strong {
+  color:
+    #e6edf6;
+
+  font-size:
+    11px;
+
+  font-weight:
+    500;
+}
+
+.rr-dropzone span {
+  color:
+    #7e8ba0;
+
+  font-size:
+    10px;
+}
+
+.rr-upload-controls {
+  display:
+    grid;
+
+  gap:
+    7px;
+}
+
+.rr-file-input {
+  color:
+    #dce5f1 !important;
+
+  font-size:
+    11px !important;
+}
+
+.rr-file-input::before,
+.rr-file-input::after {
+  display:
+    none !important;
+}
+
+.rr-upload-controls
+.MuiButton-root,
+
+.rr-send-file {
+  height:
+    35px;
+
+  border-radius:
+    5px !important;
+
+  font-size:
+    11px !important;
+
+  text-transform:
+    uppercase !important;
+}
+
+.rr-upload-controls
+.MuiButton-outlined {
+  border-color:
+    #304969;
+
+  color:
+    #e4ebf5;
+}
+
+.rr-send-file.Mui-disabled {
+  background:
+    rgba(104, 119, 144, 0.2) !important;
+
+  color:
+    #7b8799 !important;
+}
+
+.rr-files-error {
+  margin-top:
+    8px;
+
+  color:
+    #ff6b6b;
+
+  font-size:
+    11px;
+}
+
+.rr-files-list {
+  display:
+    grid;
+
+  gap:
+    6px;
+
+  margin-top:
+    10px;
+}
+
+.rr-file-link {
+  color:
+    #7ddfff;
+
+  text-decoration:
+    none;
+
+  font-size:
+    11px;
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.MuiMenu-paper {
+  background:
+    #152238 !important;
+
+  color:
+    white !important;
+
+  border:
+    1px solid #304969 !important;
+}
+
+.MuiMenuItem-root {
+  color:
+    white !important;
+
+  font-size:
+    12px !important;
+}
+
+.MuiMenuItem-root:hover {
+  background:
+    rgba(34, 184, 240, 0.12) !important;
+}
+
+
+/* =========================================================
+   DATEPICKER
+   ========================================================= */
+
+.react-datepicker {
+  background:
+    #152238 !important;
+
+  border:
+    1px solid #304969 !important;
+
+  color:
+    white !important;
+}
+
+.react-datepicker__header {
+  background:
+    #101c2e !important;
+
+  border-bottom:
+    1px solid #304969 !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day {
+  color:
+    white !important;
+}
+
+.react-datepicker__day:hover {
+  background:
+    rgba(34, 184, 240, 0.20) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background:
+    var(--rr-cyan) !important;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .rr-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-form-grid > *,
+  .rr-span-full {
+    grid-column:
+      span 1 !important;
+  }
+
+  .rr-upload-grid {
+    grid-template-columns:
+      1fr;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .rr-page {
+    padding:
+      14px;
+  }
+
+  .rr-card,
+  .rr-upload-card {
+    padding-left:
+      14px;
+
+    padding-right:
+      14px;
+  }
+
+  .rr-form-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+  .rr-actions
+  .MuiButton-root {
+    width:
+      100%;
+  }
+}
